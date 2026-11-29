@@ -2,7 +2,7 @@
 
 ## Description
 
-Troisième module de la librairie : pricing Monte Carlo des **options barrières**, les premières options **dépendantes du chemin** du projet. Le simulateur ne tire plus seulement $S_T$ mais **toute la trajectoire**, ce qui fait apparaître un nouveau type d'erreur : le **biais de monitoring discret**. Le module le mesure, explique pourquoi il est si lent à disparaître, et le corrige.
+Troisième projet de la série : pricing Monte Carlo des **options barrières**, les premières options **dépendantes du chemin** du projet. Le simulateur ne tire plus seulement $S_T$ mais **toute la trajectoire**, ce qui fait apparaître un nouveau type d'erreur : le **biais de monitoring discret**. Ce projet le mesure, explique pourquoi il est si lent à disparaître, et le corrige.
 
 C'est aussi la brique directement réutilisée par l'autocall, dont la protection du capital est un **put down-and-in vendu**.
 
@@ -83,18 +83,41 @@ Avec la barrière corrigée, **12 dates d'observation font déjà mieux que 1000
 
 Une matrice de trajectoires coûte $8 \cdot n_{sims} \cdot (m+1)$ octets : 100 000 trajectoires sur 5000 pas représentent **4 Go**. Atteindre par la force brute la précision que la correction donne avec 12 pas n'est tout simplement pas faisable en mémoire.
 
+## Contenu du dossier
+
+| Fichier | Rôle |
+|---|---|
+| `barriere.py` | Simulation des trajectoires, pricer des 4 barrières, formule de Reiner-Rubinstein, étude du biais, correction de Broadie-Glasserman-Kou |
+| `test_barriere.py` | 38 tests unitaires (pytest) |
+| `notebook_barriere.ipynb` | Trajectoires, parité in-out, biais de monitoring, effet de la correction |
+| `images/` | Graphiques extraits du notebook |
+
+Ce dossier s'appuie sur `black_scholes.py` et `Monte_Carlo.py` (dossiers 1 et 2) : les imports vers les dossiers précédents sont gérés automatiquement, il suffit de cloner le repo en entier.
+
+## Validation
+
+**38 tests unitaires**, tous au vert. Les tests ont été conçus avec l'aide de l'IA, puis débogués et étendus à la main.
+
+- La colonne terminale des trajectoires a **la même loi** que `Monte_Carlo.py`, quel que soit le nombre de pas
+- **Parité in-out** (in + out = vanille) avec tirages communs
+- Comparaison à la **formule fermée** de Reiner-Rubinstein
+- **Cas dégénérés** : barrière inatteignable, ou franchie dès le départ
+- Biais **négatif pour un knock-in, positif pour un knock-out**, décroissant en m^(-1/2), et réduit par la correction
+
 ## Technologies utilisées
 
 - **Python 3.x**
 - **NumPy** : simulation vectorisée des trajectoires
 - **SciPy** : loi normale pour la formule de Reiner-Rubinstein
+- **pytest** : tests unitaires
 - **pandas, matplotlib** : analyse et graphiques
 
 ## Utilisation
 
 ```bash
 # Depuis ce dossier
-jupyter notebook notebook_barriere.ipynb
+pytest -v test_barriere.py        # lancer les tests
+jupyter notebook notebook_barriere.ipynb   # ouvrir le notebook
 ```
 
 ### Exemple de code

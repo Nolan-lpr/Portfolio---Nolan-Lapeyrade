@@ -1,10 +1,15 @@
 """
 Batterie de validation pour Monte_Carlo.py (graine fixée, tolérance statistique et non absolue)
-avec pytest -v tests/test_monte_carlo.py
+avec pytest -v test_monte_carlo.py (depuis ce dossier)
 """
 
 import numpy as np
 import pytest
+import sys
+from pathlib import Path
+# Les modules des étapes précédentes sont dans les dossiers voisins
+sys.path += [str(p) for p in Path(__file__).resolve().parent.parent.glob("1_*")]
+
 import black_scholes as bs
 import Monte_Carlo as mc
 

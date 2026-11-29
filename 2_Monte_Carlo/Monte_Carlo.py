@@ -1,6 +1,11 @@
 'Monte Carlo pricing of European vanilla options under Black-Scholes dynamics.'
 
 import numpy as np
+import sys
+from pathlib import Path
+# Les modules des étapes précédentes sont dans les dossiers voisins
+sys.path += [str(p) for p in Path(__file__).resolve().parent.parent.glob("1_*")]
+
 import black_scholes as bs
 
 #Pour une option européenne, l'équation des mouvemment browniens se résous par : 

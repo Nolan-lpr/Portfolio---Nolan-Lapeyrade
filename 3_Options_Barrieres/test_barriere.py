@@ -6,6 +6,11 @@ Batterie de validation
 import numpy as np
 import pytest
 
+import sys
+from pathlib import Path
+# Les modules des étapes précédentes sont dans les dossiers voisins
+sys.path += [str(p) for p in Path(__file__).resolve().parent.parent.glob("[12]_*")]
+
 import black_scholes as bs
 import Monte_Carlo as mc
 import barriere as br

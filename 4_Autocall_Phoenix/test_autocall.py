@@ -1,7 +1,7 @@
 """
 Batterie de validation pour autocall.py
 
-Lancer :  pytest -v tests/test_autocall.py   (depuis la racine du projet)
+Lancer :  pytest -v test_autocall.py   (depuis ce dossier)
 
 --------------------------------------------------------------------------
 LE PROBLEME DE CE MODULE : IL N'Y A PLUS DE REFERENCE
@@ -52,6 +52,11 @@ CONTRAT SUPPOSE
 """
 import numpy as np
 import pytest
+
+import sys
+from pathlib import Path
+# Les modules des étapes précédentes sont dans les dossiers voisins
+sys.path += [str(p) for p in Path(__file__).resolve().parent.parent.glob("[123]_*")]
 
 import black_scholes as bs
 import autocall as ac

@@ -18,29 +18,11 @@ Chaque dossier correspond à un projet autonome, avec son propre notebook, ses g
 
 ***
 
-## Arborescence
-
-```
-Portfolio---Nolan-Lapeyrade/
-├── Derivatives_Pricing/            Librairie de pricing de dérivés (projets 1 à 4)
-│   ├── src/                        Les 4 modules Python (code partagé par les notebooks)
-│   ├── tests/                      280 tests unitaires (pytest)
-│   ├── 1_Black_Scholes_Greeks/     Formule fermée et Greeks analytiques
-│   ├── 2_Monte_Carlo/              Monte Carlo, réduction de variance, Greeks par différences finies
-│   ├── 3_Options_Barrieres/        Options barrières, biais de monitoring, correction de Broadie-Glasserman-Kou
-│   └── 4_Autocall_Phoenix/         Pricing et analyse de risque d'un autocall Phoenix
-├── Volatility_Forecasting/         Prévision de la volatilité réalisée du S&P 500 (projet 5)
-├── requirements.txt
-└── README.md
-```
-
-***
-
 ## Structure des projets
 
 ### Bloc 1 : Derivatives Pricing (projets 1 à 4)
 
-Une **librairie de pricing construite de façon progressive** : chaque module s'appuie sur le précédent, de la formule de Black-Scholes jusqu'à un autocall Phoenix. Chaque étape est validée contre la précédente (formule fermée, parité, cas dégénérés). [Voir le README du bloc](Derivatives_Pricing/README.md)
+Une **librairie de pricing construite de façon progressive** : chaque module s'appuie sur le précédent, de la formule de Black-Scholes jusqu'à un autocall Phoenix. Chaque étape est validée contre la précédente (formule fermée, parité, cas dégénérés).
 
 #### 1. Black-Scholes et Greeks
 
@@ -48,8 +30,6 @@ Pricing **en formule fermée** des calls et puts européens avec dividende conti
 - Fonctions vectorisées NumPy (on peut pricer une grille de spots ou de maturités en un appel)
 - Gestion des cas limites (volatilité ou maturité nulle)
 - Étude graphique de chaque Greek selon le spot et la maturité
-
-[Voir le projet](Derivatives_Pricing/1_Black_Scholes_Greeks/README.md)
 
 ***
 
@@ -61,8 +41,6 @@ Pricer **Monte Carlo** d'options européennes sous dynamique de Black-Scholes, c
 - Greeks par **différences finies** avec **tirages communs** (variance du delta divisée par environ 274)
 - Vérification de l'**EDP de Black-Scholes** avec les Greeks simulés
 
-[Voir le projet](Derivatives_Pricing/2_Monte_Carlo/README.md)
-
 ***
 
 #### 3. Options barrières
@@ -71,8 +49,6 @@ Pricing Monte Carlo des **quatre types de barrières** (down/up, in/out) sur tra
 - Référence en formule fermée de **Reiner-Rubinstein (1991)** pour le put down-and-in
 - Mise en évidence et mesure du **biais de monitoring discret** (convergence lente en m^(-1/2))
 - **Correction de Broadie-Glasserman-Kou** : 12 dates corrigées font mieux que 1000 dates sans correction
-
-[Voir le projet](Derivatives_Pricing/3_Options_Barrieres/README.md)
 
 ***
 
@@ -86,8 +62,6 @@ Pricing Monte Carlo d'un **autocall Phoenix** (note 5 ans, 20 dates trimestriell
 
 Résultat clé : une maturité de 5 ans mais une **durée de vie espérée de 15 mois**, un porteur **short volatilité** (vega de -42) et un **delta qui devient négatif** autour du niveau de rappel.
 
-[Voir le projet](Derivatives_Pricing/4_Autocall_Phoenix/README.md)
-
 ***
 
 ### Bloc 2 : Volatility Forecasting (projet 5)
@@ -100,8 +74,6 @@ Projet réalisé en binôme (avec Ilyas) : comparaison de **baselines économét
 - Split temporel strict (aucune fuite du futur), évaluation en RMSE, MAE et **QLIKE**
 
 Résultat clé : la baseline naïve reste la meilleure en RMSE/MAE, mais **LSTM et GRU dominent nettement sur QLIKE**, la métrique de référence en prévision de volatilité.
-
-[Voir le projet](Volatility_Forecasting/README.md)
 
 ***
 
@@ -141,10 +113,9 @@ Sur l'ensemble du repo, les technologies principales sont :
    ```bash
    pip install -r requirements.txt
    ```
-3. Lancer les tests de la librairie de pricing :
+3. Lancer les 280 tests de la librairie de pricing (depuis la racine du repo) :
    ```bash
-   cd Derivatives_Pricing
-   pytest -v tests/
+   pytest -v
    ```
 4. Pour chaque projet, ouvrir le notebook correspondant (par ex. `notebook_autocall.ipynb` dans `4_Autocall_Phoenix/`, ou `Volatility_Forecasting.ipynb`) et suivre les étapes décrites dans son README dédié.
 
@@ -154,6 +125,6 @@ Sur l'ensemble du repo, les technologies principales sont :
 
 GitHub : https://github.com/Nolan-lpr
 
-Mail : *(à compléter)*
+Mail : nolan.lapeyrade@edhec.com
 
-LinkedIn : *(à compléter)*
+LinkedIn : https://www.linkedin.com/in/nolanlpr/

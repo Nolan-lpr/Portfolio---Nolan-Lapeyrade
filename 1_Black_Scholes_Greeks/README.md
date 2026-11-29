@@ -2,7 +2,7 @@
 
 ## Description
 
-Premier module de la librairie : pricing **en formule fermée** des calls et puts européens dans le modèle de Black-Scholes avec dividende continu, et calcul **analytique** des cinq Greeks. Ce module sert de **référence exacte** pour valider tous les modules suivants (Monte Carlo, barrières, autocall).
+Premier projet de la série : pricing **en formule fermée** des calls et puts européens dans le modèle de Black-Scholes avec dividende continu, et calcul **analytique** des cinq Greeks. Ce module sert de **référence exacte** pour valider tous les projets suivants (Monte Carlo, barrières, autocall).
 
 ## Objectif
 
@@ -85,18 +85,41 @@ $$\Theta + (r - q) S \Delta + \tfrac{1}{2} \sigma^2 S^2 \Gamma = r V$$
   <img src="images/rho_call.png" width="45%">
 </p>
 
+## Contenu du dossier
+
+| Fichier | Rôle |
+|---|---|
+| `black_scholes.py` | Pricer Black-Scholes (`price`) et Greeks analytiques (`delta`, `gamma`, `vega`, `theta`, `rho`) |
+| `test_black_scholes.py` | 158 tests unitaires (pytest) |
+| `BS_greeks_notebook.ipynb` | Analyse graphique de chaque Greek selon le spot et la maturité |
+| `images/` | Graphiques extraits du notebook |
+
+Ce module n'a aucune dépendance interne : c'est la base sur laquelle s'appuient les dossiers 2 à 4.
+
+## Validation
+
+**158 tests unitaires**, tous au vert. Les tests ont été conçus avec l'aide de l'IA, puis débogués et étendus à la main.
+
+- **Parité call-put** sur une grille de paramètres
+- Greeks analytiques comparés à des **différences finies centrées** sur le prix
+- **Monotonies et convexité** : croissance en spot et en volatilité, décroissance et convexité en strike
+- **Cas dégénérés exacts** (volatilité ou maturité nulle) et volatilité très élevée
+- **Propriétés des Greeks** : signes attendus, gamma et vega identiques pour le call et le put, écart des deltas call-put égal à e^(-qT)
+
 ## Technologies utilisées
 
 - **Python 3.x**
 - **NumPy** : calcul vectorisé
 - **SciPy** : fonction de répartition et densité de la loi normale
+- **pytest** : tests unitaires
 - **matplotlib** : graphiques des Greeks
 
 ## Utilisation
 
 ```bash
 # Depuis ce dossier
-jupyter notebook BS_greeks_notebook.ipynb
+pytest -v test_black_scholes.py        # lancer les tests
+jupyter notebook BS_greeks_notebook.ipynb   # ouvrir le notebook
 ```
 
 ### Exemple de code
@@ -129,7 +152,7 @@ bs.verif_parite_call_put(S, K, r, q, sigma, T)
 
 - **Référence de validation** pour les pricers numériques (Monte Carlo, barrières)
 - **Couverture** : delta-hedging, gestion du gamma et du vega d'un book d'options
-- **Variable de contrôle** dans les modules Monte Carlo et autocall
+- **Variable de contrôle** dans les dossiers Monte Carlo et autocall
 
 ***
 

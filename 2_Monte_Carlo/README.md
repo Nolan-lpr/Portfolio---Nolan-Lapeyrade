@@ -2,7 +2,7 @@
 
 ## Description
 
-Deuxième module de la librairie : pricer **Monte Carlo** d'options européennes sous dynamique de Black-Scholes. Comme la formule fermée est connue (module 1), ce cadre permet de **mesurer précisément** la qualité de l'estimateur : vitesse de convergence, efficacité des techniques de réduction de variance, précision des Greeks par différences finies.
+Deuxième projet de la série : pricer **Monte Carlo** d'options européennes sous dynamique de Black-Scholes. Comme la formule fermée est connue (dossier 1), ce cadre permet de **mesurer précisément** la qualité de l'estimateur : vitesse de convergence, efficacité des techniques de réduction de variance, précision des Greeks par différences finies.
 
 C'est la brique indispensable pour la suite : ni l'autocall ni les barrières n'ont de formule fermée exploitable, il faudra donc les simuler.
 
@@ -94,10 +94,31 @@ $$\Theta + (r-q)\,S\,\Delta + \tfrac{1}{2}\sigma^2 S^2 \Gamma = r V$$
 
 est vérifiée à **0,15 erreur standard** près (moyenne sur 20 graines). Le résidu vient surtout du gamma, dont l'erreur est amplifiée par le facteur $\sigma^2 S^2 / 2 = 200$ dans l'équation.
 
+## Contenu du dossier
+
+| Fichier | Rôle |
+|---|---|
+| `Monte_Carlo.py` | Simulation de S_T, pricer Monte Carlo, variables antithétiques, variable de contrôle, Greeks par différences finies |
+| `test_monte_carlo.py` | 63 tests unitaires (pytest) |
+| `notebook_monte_carlo.ipynb` | Convergence, réduction de variance, tirages communs, vérification de l'EDP |
+| `images/` | Graphiques extraits du notebook |
+
+Ce dossier s'appuie sur `black_scholes.py` (dossier 1) : les imports vers les dossiers précédents sont gérés automatiquement, il suffit de cloner le repo en entier.
+
+## Validation
+
+**63 tests unitaires**, tous au vert. Les tests ont été conçus avec l'aide de l'IA, puis débogués et étendus à la main.
+
+- Prix Monte Carlo comparé à **Black-Scholes** avec une tolérance en nombre d'erreurs standard
+- **Identité de martingale** : E[S_T] = S·e^((r-q)T), et loi log-normale de S_T (variance, log-rendements gaussiens)
+- Décroissance de l'erreur en **N^(-1/2)** (pente log-log proche de -0,5)
+- Les méthodes de réduction de variance sont **sans biais**, réduisent effectivement la variance et donnent le même prix
+
 ## Technologies utilisées
 
 - **Python 3.x**
 - **NumPy** : génération de nombres aléatoires (`default_rng`) et calcul vectorisé
+- **pytest** : tests unitaires
 - **pandas** : tableaux de résultats
 - **matplotlib** : graphiques de convergence
 
@@ -105,7 +126,8 @@ est vérifiée à **0,15 erreur standard** près (moyenne sur 20 graines). Le r�
 
 ```bash
 # Depuis ce dossier
-jupyter notebook notebook_monte_carlo.ipynb
+pytest -v test_monte_carlo.py        # lancer les tests
+jupyter notebook notebook_monte_carlo.ipynb   # ouvrir le notebook
 ```
 
 ### Exemple de code
@@ -129,7 +151,7 @@ delta, err_delta = mc.delta_mc(*params, h=1.0, seed=0)
 ## Limites
 
 - **Erreur statistique, pas d'erreur de modèle** : le prix est une estimation dont l'erreur standard décroît en $N^{-1/2}$.
-- **Valeur terminale uniquement** : le simulateur ne renvoie que $S_T$. Une barrière ou un autocall ont besoin de toute la trajectoire, c'est la première extension du module suivant.
+- **Valeur terminale uniquement** : le simulateur ne renvoie que $S_T$. Une barrière ou un autocall ont besoin de toute la trajectoire, c'est la première extension du dossier suivant.
 - **Volatilité constante obligatoire** : tirer $S_T$ en un seul pas n'est exact que parce que le mouvement brownien géométrique a une solution fermée. Un modèle à volatilité locale ou stochastique imposera de discrétiser la trajectoire, et donc d'ajouter un biais de discrétisation.
 
 ## Applications pratiques

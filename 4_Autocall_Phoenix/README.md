@@ -2,9 +2,9 @@
 
 ## Description
 
-Dernier module de la librairie, et aboutissement du projet : pricing Monte Carlo d'un **autocall Phoenix**, un produit structuré actions très répandu auprès des investisseurs. Il n'existe **aucune formule fermée** pour ce produit : le pricer réutilise toutes les briques précédentes (trajectoires du module barrières, Black-Scholes pour la variable de contrôle) et il est validé par des **cas dégénérés** qui le ramènent à des produits connus.
+Dernier projet de la série, et aboutissement des trois précédents : pricing Monte Carlo d'un **autocall Phoenix**, un produit structuré actions très répandu auprès des investisseurs. Il n'existe **aucune formule fermée** pour ce produit : le pricer réutilise toutes les briques précédentes (trajectoires du dossier 3, Black-Scholes pour la variable de contrôle) et il est validé par des **cas dégénérés** qui le ramènent à des produits connus.
 
-Au-delà du prix, le module analyse **le profil de risque du produit** : durée de vie réelle, probabilité et sévérité de perte, sensibilité à la volatilité, comportement du delta.
+Au-delà du prix, ce projet analyse **le profil de risque du produit** : durée de vie réelle, probabilité et sévérité de perte, sensibilité à la volatilité, comportement du delta.
 
 ## Objectif
 
@@ -101,18 +101,41 @@ Le gain est faible quand le rappel est facile : le contrôle ne voit que la vale
 - **Prix selon le niveau de rappel** : rendre le rappel plus difficile donne plus de coupons mais expose plus longtemps au put vendu. Avec un coupon de 2 %, le prix monte ; le coupon qui équilibre les deux effets est d'environ 1,26 % par trimestre.
 - **Protection continue contre européenne** : la protection continue vaut systématiquement moins (environ 1 point de nominal), l'essentiel de l'écart apparaissant dans les 20 premiers pas par observation.
 
+## Contenu du dossier
+
+| Fichier | Rôle |
+|---|---|
+| `autocall.py` | Pricer de l'autocall et métriques de risque, delta et vega par différences finies, variable de contrôle |
+| `test_autocall.py` | 21 tests unitaires (pytest) |
+| `notebook_autocall.ipynb` | Analyse complète du produit : distribution, vega, delta, tirages communs, variable de contrôle |
+| `images/` | Graphiques extraits du notebook |
+
+Ce dossier s'appuie sur `black_scholes.py`, `Monte_Carlo.py` et `barriere.py` (dossiers 1 à 3) : les imports vers les dossiers précédents sont gérés automatiquement, il suffit de cloner le repo en entier.
+
+## Validation
+
+**21 tests unitaires**, tous au vert. Les tests ont été conçus avec l'aide de l'IA, puis débogués et étendus à la main.
+
+Aucune formule fermée n'existe pour un autocall Phoenix : les **cas dégénérés** remplacent la référence.
+- Coupon nul et rappel impossible : le produit devient une **obligation zéro-coupon** (prix exact)
+- Protection placée à 100 % : zéro-coupon **moins un put vanille** (vérifié contre `black_scholes.py`)
+- Niveau de rappel nul : un **flux unique certain** à la première date
+- Cohérence interne : probabilités de rappel + survie = 1, monotonies dans le bon sens (coupon, barrières, mémoire, type de protection), delta stable avec tirages communs
+
 ## Technologies utilisées
 
 - **Python 3.x**
 - **NumPy** : simulation vectorisée et masques booléens
 - **SciPy** : Black-Scholes pour la variable de contrôle
+- **pytest** : tests unitaires
 - **pandas, matplotlib** : tableaux et graphiques
 
 ## Utilisation
 
 ```bash
 # Depuis ce dossier
-jupyter notebook notebook_autocall.ipynb
+pytest -v test_autocall.py        # lancer les tests
+jupyter notebook notebook_autocall.ipynb   # ouvrir le notebook
 ```
 
 ### Exemple de code
