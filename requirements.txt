@@ -1,0 +1,16 @@
+# Coeur (pricing de dérivés)
+numpy
+scipy
+pandas
+matplotlib
+pytest
+
+# Prévision de volatilité
+yfinance
+arch
+scikit-learn
+seaborn
+tensorflow
+
+# Notebooks
+jupyter
