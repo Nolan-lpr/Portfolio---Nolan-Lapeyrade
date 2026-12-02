@@ -4,3 +4,10 @@ __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 .venv/
+
+# Fashion MNIST
+Fashion-MNIST_Deep_Learning/data/
+Fashion-MNIST_Deep_Learning/checkpoints/
+Fashion-MNIST_Deep_Learning/*.ipynb_checkpoints
+
+**/data/

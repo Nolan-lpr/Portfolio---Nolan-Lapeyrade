@@ -5,6 +5,9 @@ pandas
 matplotlib
 pytest
 
+# Optimisation de portefeuille
+cvxpy
+
 # Prévision de volatilité
 yfinance
 arch
